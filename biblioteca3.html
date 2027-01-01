@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Biblioteca Digital</title>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+
+body{
+background:#eef2f7;
+color:#1e293b;
+}
+
+
+header{
+
+background:#0f172a;
+color:white;
+padding:25px;
+text-align:center;
+
+}
+
+
+header h1{
+font-size:32px;
+}
+
+
+.container{
+
+width:92%;
+max-width:1200px;
+margin:30px auto;
+
+}
+
+
+.menu{
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+
+}
+
+
+.card{
+
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+margin-bottom:25px;
+
+}
+
+
+.card h2{
+
+margin-bottom:20px;
+
+}
+
+
+button{
+
+background:#2563eb;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:7px;
+cursor:pointer;
+font-weight:bold;
+
+}
+
+
+button:hover{
+
+background:#1d4ed8;
+
+}
+
+
+.area{
+
+display:none;
+
+}
+
+
+input,select,textarea{
+
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border-radius:7px;
+border:1px solid #cbd5e1;
+
+}
+
+
+.grid{
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+
+}
+
+
+table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+
+th{
+
+background:#0f172a;
+color:white;
+padding:12px;
+
+}
+
+
+td{
+
+padding:12px;
+border-bottom:1px solid #ddd;
+
+}
+
+
+
+.excluir{
+
+background:#dc2626;
+
+}
+
+
+@media(max-width:700px){
+
+.menu,
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>📚 Biblioteca Digital</h1>
+
+<p>Sistema de Gerenciamento Escolar</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+
+<!-- MENU PRINCIPAL -->
+
+
+<div id="inicio" class="area" style="display:block">
+
+
+<div class="menu">
+
+
+<div class="card">
+
+<h2>📖 Livros</h2>
+
+<p>
+Cadastre e controle o acervo.
+</p>
+
+<br>
+
+<button onclick="abrir('livros')">
+
+Acessar
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>👨‍🎓 Estudantes</h2>
+
+<p>
+Cadastro dos usuários da biblioteca.
+</p>
+
+<br>
+
+<button onclick="abrir('estudantes')">
+
+Acessar
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h2>🔄 Empréstimos</h2>
+
+<p>
+Controle empréstimos e histórico.
+</p>
+
+<br>
+
+<button onclick="abrir('emprestimo')">
+
+Acessar
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- LIVROS -->
+
+
+<div id="livros" class="area">
+
+
+<div class="card">
+
+
+<h2>📚 Cadastro de Livros</h2>
+
+
+<div class="grid">
+
+
+<input id="titulo" placeholder="Título">
+
+
+<input id="autor" placeholder="Autor">
+
+
+<input id="categoria" placeholder="Categoria">
+
+
+<input id="quantidade" type="number" placeholder="Quantidade">
+
+
+</div>
+
+
+<button onclick="cadastrarLivro()">
+
+Cadastrar Livro
+
+</button>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+
+<h2>📖 Livros cadastrados</h2>
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Título</th>
+<th>Autor</th>
+<th>Categoria</th>
+<th>Quantidade</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="listaLivros">
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+<button onclick="voltar()">
+
+⬅ Voltar
+
+</button>
+
+
+
+</div>
+
+
+
+<script>
+
+
+let livros =
+JSON.parse(localStorage.getItem("livros")) || [];
+
+
+
+function abrir(pagina){
+
+
+document
+.querySelectorAll(".area")
+.forEach(e=>e.style.display="none");
+
+
+document.getElementById(pagina)
+.style.display="block";
+
+
+mostrarLivros();
+
+
+}
+
+
+
+function voltar(){
+
+
+document
+.querySelectorAll(".area")
+.forEach(e=>e.style.display="none");
+
+
+document.getElementById("inicio")
+.style.display="block";
+
+
+}
+
+
+
+function cadastrarLivro(){
+
+
+let livro={
+
+
+id:Date.now(),
+
+titulo:
+document.getElementById("titulo").value,
+
+
+autor:
+document.getElementById("autor").value,
+
+
+categoria:
+document.getElementById("categoria").value,
+
+
+quantidade:
+document.getElementById("quantidade").value
+
+
+};
+
+
+
+livros.push(livro);
+
+
+
+localStorage.setItem(
+
+"livros",
+
+JSON.stringify(livros)
+
+);
+
+
+
+alert("Livro cadastrado!");
+
+
+
+mostrarLivros();
+
+
+}
+
+
+
+function mostrarLivros(){
+
+
+let tabela=
+document.getElementById("listaLivros");
+
+
+if(!tabela)return;
+
+
+tabela.innerHTML="";
+
+
+livros.forEach(l=>{
+
+
+tabela.innerHTML += `
+
+<tr>
+
+<td>${l.titulo}</td>
+
+<td>${l.autor}</td>
+
+<td>${l.categoria}</td>
+
+<td>${l.quantidade}</td>
+
+</tr>
+
+`;
+
+});
+
+
+}
+
+
+
+mostrarLivros();
+
+
+</script>emprestimos.length;
+<!-- ESTUDANTES -->
+
+<div id="estudantes" class="area">
+
+
+<div class="card">
+
+
+<h2>👨‍🎓 Cadastro de Estudantes</h2>
+
+
+<div class="grid">
+
+
+<input id="nomeAluno" placeholder="Nome completo">
+
+
+<input id="matriculaAluno" placeholder="Matrícula">
+
+
+<input id="turmaAluno" placeholder="Turma">
+
+
+<input id="telefoneAluno" placeholder="Telefone">
+
+
+</div>
+
+
+<button onclick="cadastrarAluno()">
+
+Cadastrar Estudante
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h2>👥 Estudantes cadastrados</h2>
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Nome</th>
+
+<th>Matrícula</th>
+
+<th>Turma</th>
+
+<th>Telefone</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="listaAlunos">
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+<button onclick="voltar()">
+
+⬅ Voltar
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+let alunos =
+
+JSON.parse(
+
+localStorage.getItem("alunos")
+
+) || [];
+
+
+
+
+
+function cadastrarAluno(){
+
+
+let aluno = {
+
+
+id:Date.now(),
+
+
+nome:
+
+document.getElementById("nomeAluno").value,
+
+
+matricula:
+
+document.getElementById("matriculaAluno").value,
+
+
+turma:
+
+document.getElementById("turmaAluno").value,
+
+
+telefone:
+
+document.getElementById("telefoneAluno").value
+
+
+};
+
+
+
+
+alunos.push(aluno);
+
+
+
+localStorage.setItem(
+
+"alunos",
+
+JSON.stringify(alunos)
+
+);
+
+
+
+
+alert("Estudante cadastrado!");
+
+
+
+mostrarAlunos();
+
+
+}
+
+
+
+
+
+
+function mostrarAlunos(){
+
+
+let tabela =
+
+document.getElementById("listaAlunos");
+
+
+
+if(!tabela)return;
+
+
+
+
+tabela.innerHTML="";
+
+
+
+
+alunos.forEach(a=>{
+
+
+tabela.innerHTML += `
+
+
+<tr>
+
+
+<td>${a.nome}</td>
+
+
+<td>${a.matricula}</td>
+
+
+<td>${a.turma}</td>
+
+
+<td>${a.telefone}</td>
+
+
+</tr>
+
+
+`;
+
+
+});
+
+
+
+}
+
+
+
+mostrarAlunos();
+
+
+
+</script>
+<!-- EMPRÉSTIMOS -->
+
+<div id="emprestimo" class="area">
+
+
+<div class="card">
+
+<h2>🔄 Registrar Empréstimo</h2>
+
+
+<div class="grid">
+
+
+<input id="nomeEmprestimo" placeholder="Nome do estudante">
+
+
+<input id="livroEmprestimo" placeholder="Nome do livro">
+
+
+<input id="generoLivro" placeholder="Gênero do livro">
+
+
+<input 
+type="date"
+id="dataEmprestimo"
+>
+
+
+
+<input 
+type="date"
+id="dataDevolucao"
+>
+
+
+
+</div>
+
+
+
+<button onclick="registrarEmprestimo()">
+
+Registrar Empréstimo
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h2>📊 Estatísticas</h2>
+
+
+<p id="totalEmprestimos">
+
+Total de empréstimos: 0
+
+</p>
+
+
+<br>
+
+
+<p id="generoMaisLido">
+
+Gênero mais lido: Nenhum
+
+</p>
+
+
+<br>
+
+
+<p id="alunoMaisFrequente">
+
+Aluno mais frequente: Nenhum
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h2>📜 Histórico</h2>
+
+
+<input 
+id="pesquisaHistorico"
+placeholder="Pesquisar estudante ou livro"
+>
+
+
+<br><br>
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Aluno</th>
+
+<th>Livro</th>
+
+<th>Gênero</th>
+
+<th>Empréstimo</th>
+
+<th>Devolução</th>
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="listaEmprestimos">
+
+
+</tbody>
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+<button onclick="voltar()">
+
+⬅ Voltar
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+let emprestimos =
+
+JSON.parse(
+
+localStorage.getItem("emprestimos")
+
+) || [];
+
+
+
+
+
+
+
+function registrarEmprestimo(){
+
+
+let registro = {
+
+
+id:Date.now(),
+
+
+aluno:
+
+document.getElementById("nomeEmprestimo").value,
+
+
+livro:
+
+document.getElementById("livroEmprestimo").value,
+
+
+genero:
+
+document.getElementById("generoLivro").value,
+
+
+data:
+
+document.getElementById("dataEmprestimo").value,
+
+
+devolucao:
+
+document.getElementById("dataDevolucao").value
+
+
+};
+
+
+
+
+emprestimos.push(registro);
+
+
+
+localStorage.setItem(
+
+"emprestimos",
+
+JSON.stringify(emprestimos)
+
+);
+
+
+
+
+alert("Empréstimo registrado!");
+
+
+
+mostrarEmprestimos();
+
+
+
+calcularEstatisticas();
+
+
+}
+
+
+
+
+
+
+
+function mostrarEmprestimos(){
+
+
+let tabela =
+
+document.getElementById("listaEmprestimos");
+
+
+
+if(!tabela)return;
+
+
+
+tabela.innerHTML="";
+
+
+
+let pesquisa =
+
+document.getElementById("pesquisaHistorico")
+.value
+.toLowerCase();
+
+
+
+
+emprestimos
+
+.filter(e =>
+
+e.aluno.toLowerCase()
+.includes(pesquisa)
+
+||
+
+e.livro.toLowerCase()
+.includes(pesquisa)
+
+)
+
+
+.forEach(e=>{
+
+
+tabela.innerHTML += `
+
+
+<tr>
+
+<td>${e.aluno}</td>
+
+<td>${e.livro}</td>
+
+<td>${e.genero}</td>
+
+<td>${e.data}</td>
+
+<td>${e.devolucao}</td>
+
+</tr>
+
+
+`;
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+
+function calcularEstatisticas(){
+
+
+
+document.getElementById("totalEmprestimos")
+.innerHTML =
+
+"Total de empréstimos: "
+
+
+
+
+
+let generos = {};
+
+let alunos = {};
+
+
+
+
+emprestimos.forEach(e=>{
+
+
+generos[e.genero] =
+
+(generos[e.genero] || 0) + 1;
+
+
+
+alunos[e.aluno] =
+
+(alunos[e.aluno] || 0) + 1;
+
+
+});
+
+
+
+
+
+let genero =
+
+Object.keys(generos)
+
+.sort((a,b)=>
+
+generos[b]-generos[a]
+
+)[0];
+
+
+
+
+
+let aluno =
+
+Object.keys(alunos)
+
+.sort((a,b)=>
+
+alunos[b]-alunos[a]
+
+)[0];
+
+
+
+
+
+
+document.getElementById("generoMaisLido")
+.innerHTML =
+
+"Gênero mais lido: "
++
+(genero || "Nenhum");
+
+
+
+
+
+document.getElementById("alunoMaisFrequente")
+.innerHTML =
+
+"Aluno mais frequente: "
++
+(aluno || "Nenhum");
+
+
+
+}
+
+
+
+
+
+
+document
+
+.getElementById("pesquisaHistorico")
+
+.addEventListener(
+
+"input",
+
+mostrarEmprestimos
+
+);
+
+
+
+
+mostrarEmprestimos();
+
+calcularEstatisticas();
+
+
+
+</script>

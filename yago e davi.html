@@ -1,0 +1,3985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Controle de Saída Escolar</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    color:#1e293b;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+header{
+
+    min-height:230px;
+
+    background-image:
+    linear-gradient(
+        rgba(255,255,255,.25),
+        rgba(255,255,255,.25)
+    ),
+    url("banner.png");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:35px 20px;
+
+    border-bottom:4px solid #2563eb;
+}
+
+.titulo-banner{
+
+    background:rgba(255,255,255,.92);
+
+    padding:22px 40px;
+
+    border-radius:15px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.15);
+
+    max-width:850px;
+}
+
+header h1{
+
+    font-size:38px;
+
+    margin-bottom:8px;
+}
+
+header p{
+
+    font-size:20px;
+
+    color:#1d4ed8;
+
+    font-weight:bold;
+}
+
+/* =========================
+   MENU
+========================= */
+
+nav{
+
+    background:#0f172a;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:12px;
+
+    flex-wrap:wrap;
+}
+
+nav button{
+
+    background:#334155;
+
+    color:white;
+
+    border:none;
+
+    padding:11px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+nav button:hover{
+
+    background:#2563eb;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+
+    max-width:1200px;
+
+    margin:25px auto;
+
+    padding:15px;
+}
+
+.secao{
+
+    display:none;
+}
+
+.ativa{
+
+    display:block;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+
+    background:white;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    border-radius:12px;
+
+    box-shadow:
+    0 3px 10px rgba(0,0,0,.08);
+}
+
+h2{
+
+    margin-bottom:15px;
+
+    color:#0f172a;
+}
+
+h3{
+
+    margin-top:10px;
+}
+
+/* =========================
+   FORMULÁRIOS
+========================= */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(220px,1fr)
+    );
+
+    gap:15px;
+}
+
+label{
+
+    font-weight:bold;
+
+    display:block;
+
+    margin-bottom:5px;
+}
+
+input,
+select,
+textarea{
+
+    width:100%;
+
+    padding:11px;
+
+    border:1px solid #cbd5e1;
+
+    border-radius:7px;
+
+    margin-bottom:12px;
+
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:
+    0 0 0 2px
+    rgba(37,99,235,.1);
+}
+
+textarea{
+
+    resize:vertical;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    margin-top:5px;
+}
+
+.btn:hover{
+
+    background:#1d4ed8;
+}
+
+.btn-success{
+
+    background:#16a34a;
+}
+
+.btn-success:hover{
+
+    background:#15803d;
+}
+
+.btn-danger{
+
+    background:#dc2626;
+}
+
+.btn-danger:hover{
+
+    background:#b91c1c;
+}
+
+.btn-print{
+
+    background:#475569;
+}
+
+.btn-print:hover{
+
+    background:#334155;
+}
+
+.btn-warning{
+
+    background:#d97706;
+}
+
+.btn-warning:hover{
+
+    background:#b45309;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.contador{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#2563eb;
+}
+
+/* =========================
+   AVISOS
+========================= */
+
+.aviso-banco{
+
+    background:#eff6ff;
+
+    border-left:5px solid #2563eb;
+
+    padding:15px;
+
+    border-radius:8px;
+
+    margin-bottom:20px;
+}
+
+.notificacao{
+
+    background:#fef3c7;
+
+    border-left:5px solid #f59e0b;
+
+    padding:15px;
+
+    border-radius:8px;
+
+    margin-top:15px;
+
+    display:none;
+}
+
+/* =========================
+   ALUNO
+========================= */
+
+.aluno{
+
+    border:1px solid #e2e8f0;
+
+    border-radius:10px;
+
+    padding:15px;
+
+    margin-top:10px;
+
+    line-height:1.8;
+}
+
+/* =========================
+   PESQUISA
+========================= */
+
+.pesquisa-container{
+
+    display:flex;
+
+    gap:8px;
+
+    align-items:center;
+
+    margin-bottom:10px;
+}
+
+.pesquisa-container input{
+
+    margin-bottom:0;
+}
+
+.btn-lupa{
+
+    width:48px;
+
+    height:44px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    flex-shrink:0;
+}
+
+.btn-lupa:hover{
+
+    background:#1d4ed8;
+}
+
+.resultado-pesquisa{
+
+    font-size:14px;
+
+    color:#64748b;
+
+    margin-bottom:10px;
+}
+
+/* =========================
+   CONTADOR DE SAÍDAS
+========================= */
+
+.contador-saidas{
+
+    display:inline-block;
+
+    background:#dbeafe;
+
+    color:#1d4ed8;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    font-weight:bold;
+}
+
+/* =========================
+   TERMO
+========================= */
+
+#termoSaida{
+
+    display:none;
+
+    margin-top:25px;
+
+    background:white;
+
+    border:1px solid #cbd5e1;
+
+    padding:40px;
+
+    border-radius:10px;
+
+    box-shadow:
+    0 3px 10px rgba(0,0,0,.08);
+}
+
+.termo-cabecalho{
+
+    text-align:center;
+
+    border-bottom:2px solid #0f172a;
+
+    padding-bottom:15px;
+
+    margin-bottom:25px;
+}
+
+.termo-info{
+
+    line-height:2;
+
+    margin-bottom:20px;
+}
+
+.termo-motivo{
+
+    background:#f8fafc;
+
+    border:1px solid #cbd5e1;
+
+    padding:20px;
+
+    border-radius:8px;
+
+    margin:20px 0;
+
+    line-height:1.7;
+}
+
+.assinatura-termo{
+
+    margin-top:60px;
+
+    text-align:center;
+}
+
+.linha-assinatura{
+
+    width:70%;
+
+    border-top:1px solid #000;
+
+    margin:50px auto 10px;
+}
+
+.botoes-termo{
+
+    display:flex;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-top:20px;
+}
+
+/* =========================
+   TABELA
+========================= */
+
+.table-container{
+
+    width:100%;
+
+    overflow-x:auto;
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:15px;
+}
+
+th,
+td{
+
+    padding:12px;
+
+    border-bottom:1px solid #e2e8f0;
+
+    text-align:left;
+
+    vertical-align:top;
+}
+
+th{
+
+    background:#f8fafc;
+}
+
+.status{
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    display:inline-block;
+}
+
+.liberado{
+
+    background:#dcfce7;
+
+    color:#166534;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:20px;
+
+    color:white;
+
+    background:#0f172a;
+
+    margin-top:30px;
+}
+
+/* =========================
+   CELULAR
+========================= */
+
+@media(max-width:600px){
+
+    header{
+
+        min-height:200px;
+
+        padding:20px 10px;
+    }
+
+    .titulo-banner{
+
+        padding:18px;
+    }
+
+    header h1{
+
+        font-size:27px;
+    }
+
+    header p{
+
+        font-size:16px;
+    }
+
+    nav button{
+
+        width:100%;
+    }
+
+    #termoSaida{
+
+        padding:20px;
+    }
+
+    .linha-assinatura{
+
+        width:90%;
+    }
+
+}
+
+/* =========================
+   IMPRESSÃO
+========================= */
+
+@media print{
+
+    body{
+
+        background:white;
+    }
+
+    body *{
+
+        visibility:hidden;
+    }
+
+    #termoSaida,
+    #termoSaida *{
+
+        visibility:visible;
+    }
+
+    #termoSaida{
+
+        position:absolute;
+
+        left:0;
+
+        top:0;
+
+        width:100%;
+
+        display:block;
+
+        border:none;
+
+        box-shadow:none;
+
+        padding:20px;
+    }
+
+    .botoes-termo{
+
+        display:none !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =========================
+     CABEÇALHO
+========================= -->
+
+<header>
+
+<div class="titulo-banner">
+
+<h1>
+Controle de Saída Escolar
+</h1>
+
+<p>
+Sistema de controle e liberação dos alunos
+</p>
+
+</div>
+
+</header>
+
+
+<!-- =========================
+     MENU
+========================= -->
+
+<nav>
+
+<button onclick="mostrar('dashboard')">
+📊 Dashboard
+</button>
+
+<button onclick="mostrar('cadastro')">
+👨‍🎓 Cadastrar Aluno
+</button>
+
+<button onclick="mostrar('saida')">
+🚪 Registrar Saída
+</button>
+
+<button onclick="mostrar('historico')">
+📋 Histórico
+</button>
+
+<button onclick="mostrar('alunos')">
+👥 Alunos
+</button>
+
+</nav>
+
+
+<div class="container">
+
+
+<!-- =========================
+     DASHBOARD
+========================= -->
+
+<section
+id="dashboard"
+class="secao ativa">
+
+<div class="card">
+
+<h2>
+📊 Dashboard
+</h2>
+
+<div class="grid">
+
+<div>
+
+<p>
+Alunos cadastrados
+</p>
+
+<div
+class="contador"
+id="totalAlunos">
+0
+</div>
+
+</div>
+
+
+<div>
+
+<p>
+Total de saídas
+</p>
+
+<div
+class="contador"
+id="totalSaidas">
+0
+</div>
+
+</div>
+
+
+<div>
+
+<p>
+Sistema
+</p>
+
+<div
+class="contador"
+style="font-size:20px;">
+ATIVO
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CADASTRO
+========================= -->
+
+<section
+id="cadastro"
+class="secao">
+
+<div class="card">
+
+<h2>
+👨‍🎓 Cadastro do Aluno
+</h2>
+
+
+<div class="aviso-banco">
+
+💾 Os dados ficam armazenados neste navegador através do localStorage.
+
+</div>
+
+
+<form id="formAluno">
+
+
+<div class="grid">
+
+
+<div>
+
+<label>
+Nome completo do aluno
+</label>
+
+<input
+type="text"
+id="nome"
+required>
+
+</div>
+
+
+<div>
+
+<label>
+CPF do aluno
+</label>
+
+<input
+type="text"
+id="cpfAluno"
+placeholder="000.000.000-00"
+maxlength="14"
+required>
+
+</div>
+
+
+<div>
+
+<label>
+Matrícula
+</label>
+
+<input
+type="text"
+id="matricula"
+required>
+
+</div>
+
+
+<div>
+
+<label>
+Turma
+</label>
+
+<input
+type="text"
+id="turma"
+required>
+
+</div>
+
+
+<div>
+
+<label>
+Data de nascimento
+</label>
+
+<input
+type="date"
+id="nascimento">
+
+</div>
+
+</div>
+
+
+<label>
+Doenças / condições de saúde
+</label>
+
+<textarea
+id="doencas"
+placeholder="Ex.: alergia, asma, diabetes, etc.">
+</textarea>
+
+
+<label>
+Incapacidades / necessidades específicas
+</label>
+
+<textarea
+id="incapacidades"
+placeholder="Informe necessidades relevantes para a escola">
+</textarea>
+
+
+<h3>
+👨‍👩‍👧 Dados do responsável
+</h3>
+
+<br>
+
+
+<div class="grid">
+
+
+<div>
+
+<label>
+Nome do responsável
+</label>
+
+<input
+type="text"
+id="responsavel"
+required>
+
+</div>
+
+
+<div>
+
+<label>
+CPF do responsável
+</label>
+
+<input
+type="text"
+id="cpfResponsavel"
+placeholder="000.000.000-00"
+maxlength="14"
+required>
+
+</div>
+
+
+<div>
+
+<label>
+Telefone do responsável
+</label>
+
+<input
+type="tel"
+id="telefone"
+placeholder="(98) 99999-9999"
+required>
+
+</div>
+
+</div>
+
+
+<button
+class="btn"
+type="submit">
+
+💾 Salvar aluno
+
+</button>
+
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SAÍDA
+========================= -->
+
+<section
+id="saida"
+class="secao">
+
+<div class="card">
+
+<h2>
+🚪 Registrar Saída
+</h2>
+
+
+<label>
+🔎 Pesquisar aluno
+</label>
+
+
+<div class="pesquisa-container">
+
+<input
+type="text"
+id="pesquisaAluno"
+placeholder="Nome, CPF, matrícula, turma ou responsável..."
+oninput="pesquisarAluno()">
+
+
+<button
+class="btn-lupa"
+onclick="pesquisarAluno()">
+
+🔍
+
+</button>
+
+</div>
+
+
+<div
+class="resultado-pesquisa"
+id="resultadoPesquisa">
+
+Digite alguma informação para pesquisar.
+
+</div>
+
+
+<label>
+Selecione o aluno
+</label>
+
+
+<select id="alunoSaida">
+
+<option value="">
+Selecione o aluno
+</option>
+
+</select>
+
+
+<button
+class="btn"
+onclick="verificarAluno()">
+
+🔎 Verificar aluno
+
+</button>
+
+
+<div id="informacoesAluno">
+</div>
+
+
+<div
+id="notificacao"
+class="notificacao">
+</div>
+
+
+<div
+id="areaDoenca"
+style="display:none;margin-top:20px;">
+
+<h3>
+📝 Relatar doença / motivo da saída
+</h3>
+
+<br>
+
+
+<label>
+Motivo da saída
+</label>
+
+
+<textarea
+id="motivoSaida"
+placeholder="Informe o motivo da saída..."
+rows="5">
+</textarea>
+
+
+<button
+class="btn btn-success"
+onclick="gerarTermo()">
+
+📄 Gerar Termo de Saída
+
+</button>
+
+</div>
+
+
+<!-- =========================
+     TERMO
+========================= -->
+
+<div id="termoSaida">
+
+
+<div class="termo-cabecalho">
+
+<h2>
+TERMO DE SAÍDA DO ALUNO
+</h2>
+
+<p>
+CONTROLE DE SAÍDA ESCOLAR
+</p>
+
+<p>
+Documento de registro e autorização de saída
+</p>
+
+</div>
+
+
+<div class="termo-info">
+
+<p>
+
+<strong>
+Nome do aluno:
+</strong>
+
+<span id="termoNome"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+CPF do aluno:
+</strong>
+
+<span id="termoCpfAluno"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+Matrícula:
+</strong>
+
+<span id="termoMatricula"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+Turma:
+</strong>
+
+<span id="termoTurma"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+Data de nascimento:
+</strong>
+
+<span id="termoNascimento"></span>
+
+</p>
+
+
+<br>
+
+
+<p>
+
+<strong>
+Responsável:
+</strong>
+
+<span id="termoResponsavel"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+CPF do responsável:
+</strong>
+
+<span id="termoCpfResponsavel"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+Telefone:
+</strong>
+
+<span id="termoTelefone"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+Data da saída:
+</strong>
+
+<span id="termoData"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+Horário:
+</strong>
+
+<span id="termoHora"></span>
+
+</p>
+
+</div>
+
+
+<div class="termo-motivo">
+
+<h3>
+Motivo / Doença relatada
+</h3>
+
+<br>
+
+<p id="termoMotivo"></p>
+
+</div>
+
+
+<div class="termo-motivo">
+
+<h3>
+Informações de saúde cadastradas
+</h3>
+
+<br>
+
+<p>
+
+<strong>
+Doenças / condições:
+</strong>
+
+<span id="termoDoencas"></span>
+
+</p>
+
+
+<p>
+
+<strong>
+Necessidades específicas:
+</strong>
+
+<span id="termoIncapacidades"></span>
+
+</p>
+
+</div>
+
+
+<p style="line-height:1.7;">
+
+Declaro, para os devidos fins, que o aluno identificado neste documento está sendo retirado das dependências da escola pelo responsável informado acima, conforme o motivo registrado neste termo.
+
+</p>
+
+
+<div class="assinatura-termo">
+
+<div class="linha-assinatura">
+</div>
+
+<p>
+Assinatura do responsável
+</p>
+
+<br>
+
+<p>
+
+Nome:
+
+<span id="termoNomeAssinatura"></span>
+
+</p>
+
+</div>
+
+
+<div class="botoes-termo">
+
+
+<button
+class="btn btn-print"
+onclick="imprimirTermo()">
+
+🖨️ Imprimir Termo
+
+</button>
+
+
+<button
+class="btn btn-success"
+onclick="confirmarSaida()">
+
+✅ Confirmar Saída do Aluno
+
+</button>
+
+
+<button
+class="btn btn-warning"
+onclick="novoTermo()">
+
+➕ Novo Termo
+
+</button>
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     HISTÓRICO
+========================= -->
+
+<section
+id="historico"
+class="secao">
+
+<div class="card">
+
+<h2>
+📋 Histórico de Saídas
+</h2>
+
+
+<label>
+🔎 Pesquisar por nome ou data
+</label>
+
+
+<div class="pesquisa-container">
+
+<input
+type="text"
+id="pesquisaHistorico"
+placeholder="Digite o nome do aluno ou a data..."
+oninput="pesquisarHistorico()">
+
+
+<button
+class="btn-lupa"
+onclick="pesquisarHistorico()">
+
+🔍
+
+</button>
+
+</div>
+
+
+<div
+class="resultado-pesquisa"
+id="resultadoHistorico">
+
+Todas as saídas registradas.
+
+</div>
+
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Aluno
+</th>
+
+<th>
+Responsável
+</th>
+
+<th>
+Data
+</th>
+
+<th>
+Horário
+</th>
+
+<th>
+Motivo / Doença
+</th>
+
+<th>
+Status
+</th>
+
+</tr>
+
+</thead>
+
+
+<tbody
+id="tabelaHistorico">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ALUNOS
+========================= -->
+
+<section
+id="alunos"
+class="secao">
+
+<div class="card">
+
+<h2>
+👥 Alunos cadastrados
+</h2>
+
+
+<label>
+🔎 Pesquisar aluno
+</label>
+
+
+<div class="pesquisa-container">
+
+<input
+type="text"
+id="pesquisaListaAlunos"
+placeholder="Nome, CPF, matrícula, turma, responsável ou telefone..."
+oninput="pesquisarListaAlunos()">
+
+
+<button
+class="btn-lupa"
+onclick="pesquisarListaAlunos()">
+
+🔍
+
+</button>
+
+</div>
+
+
+<div
+class="resultado-pesquisa"
+id="resultadoListaAlunos">
+
+Todos os alunos cadastrados.
+
+</div>
+
+
+<div id="listaAlunos">
+</div>
+
+</div>
+
+</section>
+
+
+</div>
+
+
+<footer>
+
+Sistema de Controle de Saída Escolar © 2026
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   BANCO DE DADOS LOCAL
+===================================================== */
+
+let alunos =
+JSON.parse(
+    localStorage.getItem("alunos")
+) || [];
+
+
+let historico =
+JSON.parse(
+    localStorage.getItem("historico")
+) || [];
+
+
+let alunoSelecionado = null;
+
+let dadosTermo = null;
+
+
+/* =====================================================
+   SALVAR BANCO
+===================================================== */
+
+function salvarBanco(){
+
+    localStorage.setItem(
+        "alunos",
+        JSON.stringify(alunos)
+    );
+
+    localStorage.setItem(
+        "historico",
+        JSON.stringify(historico)
+    );
+
+}
+
+
+/* =====================================================
+   MOSTRAR ABA
+===================================================== */
+
+function mostrar(secao){
+
+    document
+    .querySelectorAll(".secao")
+    .forEach(
+        s => s.classList.remove("ativa")
+    );
+
+
+    const elemento =
+    document.getElementById(secao);
+
+
+    if(elemento){
+
+        elemento.classList.add("ativa");
+
+    }
+
+
+    atualizarDashboard();
+
+    atualizarSelect();
+
+    atualizarHistorico();
+
+    atualizarListaAlunos();
+
+}
+
+
+/* =====================================================
+   MÁSCARA CPF
+===================================================== */
+
+function mascaraCPF(input){
+
+    let valor =
+    input.value
+    .replace(/\D/g,"")
+    .slice(0,11);
+
+
+    if(valor.length > 9){
+
+        valor =
+        valor.replace(
+            /(\d{3})(\d{3})(\d{3})(\d{1,2})/,
+            "$1.$2.$3-$4"
+        );
+
+    }
+
+    else if(valor.length > 6){
+
+        valor =
+        valor.replace(
+            /(\d{3})(\d{3})(\d{1,3})/,
+            "$1.$2.$3"
+        );
+
+    }
+
+    else if(valor.length > 3){
+
+        valor =
+        valor.replace(
+            /(\d{3})(\d{1,3})/,
+            "$1.$2"
+        );
+
+    }
+
+
+    input.value = valor;
+
+}
+
+
+document
+.getElementById("cpfAluno")
+.addEventListener(
+    "input",
+    function(){
+
+        mascaraCPF(this);
+
+    }
+);
+
+
+document
+.getElementById("cpfResponsavel")
+.addEventListener(
+    "input",
+    function(){
+
+        mascaraCPF(this);
+
+    }
+);
+
+
+/* =====================================================
+   CADASTRAR ALUNO
+===================================================== */
+
+document
+.getElementById("formAluno")
+.addEventListener(
+    "submit",
+    function(event){
+
+        event.preventDefault();
+
+
+        const matricula =
+        document
+        .getElementById("matricula")
+        .value
+        .trim();
+
+
+        const cpfAluno =
+        document
+        .getElementById("cpfAluno")
+        .value
+        .trim();
+
+
+        /* Verificar matrícula */
+
+        if(
+            alunos.some(
+                aluno =>
+                String(aluno.matricula)
+                .toLowerCase()
+                ===
+                String(matricula)
+                .toLowerCase()
+            )
+        ){
+
+            alert(
+                "⚠️ Esta matrícula já está cadastrada."
+            );
+
+            return;
+
+        }
+
+
+        /* Verificar CPF */
+
+        if(
+            alunos.some(
+                aluno =>
+                String(aluno.cpfAluno)
+                .toLowerCase()
+                ===
+                String(cpfAluno)
+                .toLowerCase()
+            )
+        ){
+
+            alert(
+                "⚠️ Este CPF de aluno já está cadastrado."
+            );
+
+            return;
+
+        }
+
+
+        const novoAluno = {
+
+            id:
+            String(Date.now())
+            +
+            "-"
+            +
+            Math.random()
+            .toString(36)
+            .substring(2,10),
+
+            nome:
+            document
+            .getElementById("nome")
+            .value
+            .trim(),
+
+            cpfAluno:
+            cpfAluno,
+
+            matricula:
+            matricula,
+
+            turma:
+            document
+            .getElementById("turma")
+            .value
+            .trim(),
+
+            nascimento:
+            document
+            .getElementById("nascimento")
+            .value,
+
+            doencas:
+            document
+            .getElementById("doencas")
+            .value
+            .trim(),
+
+            incapacidades:
+            document
+            .getElementById("incapacidades")
+            .value
+            .trim(),
+
+            responsavel:
+            document
+            .getElementById("responsavel")
+            .value
+            .trim(),
+
+            cpfResponsavel:
+            document
+            .getElementById("cpfResponsavel")
+            .value
+            .trim(),
+
+            telefone:
+            document
+            .getElementById("telefone")
+            .value
+            .trim(),
+
+            saidas:0
+
+        };
+
+
+        alunos.push(novoAluno);
+
+
+        salvarBanco();
+
+
+        alert(
+            "✅ Aluno cadastrado com sucesso!"
+        );
+
+
+        this.reset();
+
+
+        atualizarDashboard();
+
+        atualizarSelect();
+
+        atualizarListaAlunos();
+
+    }
+);
+
+
+/* =====================================================
+   ATUALIZAR SELECT
+===================================================== */
+
+function atualizarSelect(){
+
+    const select =
+    document.getElementById("alunoSaida");
+
+
+    if(!select){
+
+        return;
+
+    }
+
+
+    const valorAtual =
+    select.value;
+
+
+    select.innerHTML =
+    `
+    <option value="">
+        Selecione o aluno
+    </option>
+    `;
+
+
+    alunos.forEach(
+        aluno => {
+
+            const option =
+            document.createElement("option");
+
+
+            option.value =
+            String(aluno.id);
+
+
+            option.textContent =
+            aluno.nome
+            +
+            " - "
+            +
+            aluno.turma;
+
+
+            select.appendChild(option);
+
+        }
+    );
+
+
+    /*
+       Mantém o aluno selecionado
+       quando possível.
+    */
+
+    if(
+        alunos.some(
+            aluno =>
+            String(aluno.id)
+            ===
+            String(valorAtual)
+        )
+    ){
+
+        select.value =
+        String(valorAtual);
+
+    }
+
+}
+
+
+/* =====================================================
+   PESQUISAR ALUNO NA SAÍDA
+===================================================== */
+
+function pesquisarAluno(){
+
+    const pesquisa =
+    document
+    .getElementById("pesquisaAluno")
+    .value
+    .toLowerCase()
+    .trim();
+
+
+    const select =
+    document
+    .getElementById("alunoSaida");
+
+
+    const resultado =
+    document
+    .getElementById("resultadoPesquisa");
+
+
+    select.innerHTML =
+    `
+    <option value="">
+        Selecione o aluno
+    </option>
+    `;
+
+
+    if(pesquisa === ""){
+
+        alunos.forEach(
+            aluno => {
+
+                const option =
+                document.createElement("option");
+
+
+                option.value =
+                String(aluno.id);
+
+
+                option.textContent =
+                aluno.nome
+                +
+                " - "
+                +
+                aluno.turma;
+
+
+                select.appendChild(option);
+
+            }
+        );
+
+
+        resultado.textContent =
+        "Digite alguma informação para pesquisar.";
+
+        return;
+
+    }
+
+
+    const encontrados =
+    alunos.filter(
+        aluno => {
+
+            return (
+
+                String(aluno.nome)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.cpfAluno)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.matricula)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.turma)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.responsavel)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.cpfResponsavel)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.telefone)
+                .toLowerCase()
+                .includes(pesquisa)
+
+            );
+
+        }
+    );
+
+
+    encontrados.forEach(
+        aluno => {
+
+            const option =
+            document.createElement("option");
+
+
+            option.value =
+            String(aluno.id);
+
+
+            option.textContent =
+            aluno.nome
+            +
+            " - "
+            +
+            aluno.turma;
+
+
+            select.appendChild(option);
+
+        }
+    );
+
+
+    resultado.textContent =
+    encontrados.length
+    +
+    " aluno(s) encontrado(s).";
+
+
+    if(encontrados.length === 1){
+
+        select.value =
+        String(encontrados[0].id);
+
+    }
+
+}
+
+
+/* =====================================================
+   VERIFICAR ALUNO
+===================================================== */
+
+function verificarAluno(){
+
+    const id =
+    document
+    .getElementById("alunoSaida")
+    .value;
+
+
+    if(id === ""){
+
+        alert(
+            "Selecione um aluno."
+        );
+
+        return;
+
+    }
+
+
+    const aluno =
+    alunos.find(
+        aluno =>
+        String(aluno.id)
+        ===
+        String(id)
+    );
+
+
+    if(!aluno){
+
+        alert(
+            "Aluno não encontrado."
+        );
+
+        return;
+
+    }
+
+
+    alunoSelecionado =
+    aluno;
+
+
+    document
+    .getElementById("informacoesAluno")
+    .innerHTML =
+
+    `
+    <div class="aluno">
+
+        <h3>
+            ${aluno.nome}
+        </h3>
+
+        <p>
+            <strong>CPF do aluno:</strong>
+            ${aluno.cpfAluno}
+        </p>
+
+        <p>
+            <strong>Matrícula:</strong>
+            ${aluno.matricula}
+        </p>
+
+        <p>
+            <strong>Turma:</strong>
+            ${aluno.turma}
+        </p>
+
+        <p>
+            <strong>Responsável:</strong>
+            ${aluno.responsavel}
+        </p>
+
+        <p>
+            <strong>CPF do responsável:</strong>
+            ${aluno.cpfResponsavel}
+        </p>
+
+        <p>
+            <strong>Telefone:</strong>
+            ${aluno.telefone}
+        </p>
+
+        <p>
+            <strong>Doenças / condições:</strong>
+            ${aluno.doencas || "Nenhuma informada"}
+        </p>
+
+        <p>
+            <strong>Necessidades específicas:</strong>
+            ${aluno.incapacidades || "Nenhuma informada"}
+        </p>
+
+        <p>
+            <strong>Total de saídas:</strong>
+
+            <span class="contador-saidas">
+
+                ${Number(aluno.saidas || 0)}
+
+            </span>
+
+        </p>
+
+    </div>
+    `;
+
+
+    document
+    .getElementById("notificacao")
+    .style.display =
+    "block";
+
+
+    document
+    .getElementById("notificacao")
+    .innerHTML =
+
+    `
+    🔔 <strong>Aluno selecionado.</strong>
+
+    <br><br>
+
+    Este aluno possui
+    <strong>
+        ${Number(aluno.saidas || 0)}
+    </strong>
+    saída(s) registrada(s).
+
+    <br><br>
+
+    Uma nova saída pode ser registrada.
+
+    `;
+
+
+    document
+    .getElementById("areaDoenca")
+    .style.display =
+    "block";
+
+
+    document
+    .getElementById("termoSaida")
+    .style.display =
+    "none";
+
+
+    document
+    .getElementById("motivoSaida")
+    .value =
+    "";
+
+}
+
+
+/* =====================================================
+   GERAR TERMO
+===================================================== */
+
+function gerarTermo(){
+
+    const motivo =
+    document
+    .getElementById("motivoSaida")
+    .value
+    .trim();
+
+
+    if(!motivo){
+
+        alert(
+            "Informe o motivo ou doença da saída."
+        );
+
+        return;
+
+    }
+
+
+    if(!alunoSelecionado){
+
+        alert(
+            "Selecione um aluno primeiro."
+        );
+
+        return;
+
+    }
+
+
+    const agora =
+    new Date();
+
+
+    dadosTermo = {
+
+        aluno:alunoSelecionado,
+
+        motivo:motivo,
+
+        data:
+        agora.toLocaleDateString(
+            "pt-BR"
+        ),
+
+        hora:
+        agora.toLocaleTimeString(
+            "pt-BR"
+        )
+
+    };
+
+
+    preencherTermo();
+
+
+    document
+    .getElementById("termoSaida")
+    .style.display =
+    "block";
+
+
+    document
+    .getElementById("termoSaida")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   PREENCHER TERMO
+===================================================== */
+
+function preencherTermo(){
+
+    if(!dadosTermo){
+
+        return;
+
+    }
+
+
+    const aluno =
+    dadosTermo.aluno;
+
+
+    document
+    .getElementById("termoNome")
+    .textContent =
+    aluno.nome;
+
+
+    document
+    .getElementById("termoCpfAluno")
+    .textContent =
+    aluno.cpfAluno;
+
+
+    document
+    .getElementById("termoMatricula")
+    .textContent =
+    aluno.matricula;
+
+
+    document
+    .getElementById("termoTurma")
+    .textContent =
+    aluno.turma;
+
+
+    document
+    .getElementById("termoNascimento")
+    .textContent =
+
+    aluno.nascimento
+
+    ?
+
+    new Date(
+        aluno.nascimento
+        +
+        "T00:00:00"
+    )
+    .toLocaleDateString(
+        "pt-BR"
+    )
+
+    :
+
+    "Não informado";
+
+
+    document
+    .getElementById("termoResponsavel")
+    .textContent =
+    aluno.responsavel;
+
+
+    document
+    .getElementById("termoCpfResponsavel")
+    .textContent =
+    aluno.cpfResponsavel;
+
+
+    document
+    .getElementById("termoTelefone")
+    .textContent =
+    aluno.telefone;
+
+
+    document
+    .getElementById("termoData")
+    .textContent =
+    dadosTermo.data;
+
+
+    document
+    .getElementById("termoHora")
+    .textContent =
+    dadosTermo.hora;
+
+
+    document
+    .getElementById("termoMotivo")
+    .textContent =
+    dadosTermo.motivo;
+
+
+    document
+    .getElementById("termoDoencas")
+    .textContent =
+    aluno.doencas
+    ||
+    "Nenhuma informada";
+
+
+    document
+    .getElementById("termoIncapacidades")
+    .textContent =
+    aluno.incapacidades
+    ||
+    "Nenhuma informada";
+
+
+    document
+    .getElementById("termoNomeAssinatura")
+    .textContent =
+    aluno.responsavel;
+
+}
+
+
+/* =====================================================
+   IMPRIMIR TERMO
+   VERSÃO CORRIGIDA
+===================================================== */
+
+function imprimirTermo(){
+
+    if(!dadosTermo){
+
+        alert(
+            "⚠️ Gere o termo antes de imprimir."
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Cria uma nova janela somente
+       com o conteúdo do termo.
+    */
+
+    const aluno =
+    dadosTermo.aluno;
+
+
+    const nascimento =
+    aluno.nascimento
+
+    ?
+
+    new Date(
+        aluno.nascimento
+        +
+        "T00:00:00"
+    )
+    .toLocaleDateString(
+        "pt-BR"
+    )
+
+    :
+
+    "Não informado";
+
+
+    const janela =
+    window.open(
+        "",
+        "_blank",
+        "width=900,height=800"
+    );
+
+
+    if(!janela){
+
+        alert(
+            "⚠️ O navegador bloqueou a janela de impressão. Permita pop-ups para este site."
+        );
+
+        return;
+
+    }
+
+
+    janela.document.write(`
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Termo de Saída - ${escapeHTML(aluno.nome)}</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial,sans-serif;
+
+    background:white;
+
+    color:#111;
+
+    margin:0;
+
+    padding:40px;
+}
+
+.termo{
+
+    max-width:850px;
+
+    margin:auto;
+}
+
+.cabecalho{
+
+    text-align:center;
+
+    border-bottom:2px solid #000;
+
+    padding-bottom:20px;
+
+    margin-bottom:30px;
+}
+
+.cabecalho h1{
+
+    font-size:24px;
+
+    margin-bottom:10px;
+}
+
+.cabecalho h2{
+
+    font-size:18px;
+
+    margin-bottom:8px;
+}
+
+.info{
+
+    line-height:2;
+
+    margin-bottom:25px;
+}
+
+.box{
+
+    border:1px solid #999;
+
+    padding:18px;
+
+    margin:20px 0;
+
+    border-radius:5px;
+}
+
+.box h3{
+
+    margin-top:0;
+
+    margin-bottom:15px;
+}
+
+.declaracao{
+
+    line-height:1.8;
+
+    text-align:justify;
+
+    margin-top:30px;
+}
+
+.assinatura{
+
+    text-align:center;
+
+    margin-top:100px;
+}
+
+.linha{
+
+    width:65%;
+
+    border-top:1px solid #000;
+
+    margin:0 auto 10px;
+}
+
+@page{
+
+    size:A4;
+
+    margin:15mm;
+}
+
+@media print{
+
+    body{
+
+        padding:0;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="termo">
+
+
+<div class="cabecalho">
+
+<h1>
+CONTROLE DE SAÍDA ESCOLAR
+</h1>
+
+<h2>
+TERMO DE SAÍDA DO ALUNO
+</h2>
+
+<p>
+Documento de registro e autorização de saída
+</p>
+
+</div>
+
+
+<div class="info">
+
+<p>
+
+<strong>Nome do aluno:</strong>
+
+${escapeHTML(aluno.nome)}
+
+</p>
+
+
+<p>
+
+<strong>CPF do aluno:</strong>
+
+${escapeHTML(aluno.cpfAluno)}
+
+</p>
+
+
+<p>
+
+<strong>Matrícula:</strong>
+
+${escapeHTML(aluno.matricula)}
+
+</p>
+
+
+<p>
+
+<strong>Turma:</strong>
+
+${escapeHTML(aluno.turma)}
+
+</p>
+
+
+<p>
+
+<strong>Data de nascimento:</strong>
+
+${escapeHTML(nascimento)}
+
+</p>
+
+
+<br>
+
+
+<p>
+
+<strong>Responsável:</strong>
+
+${escapeHTML(aluno.responsavel)}
+
+</p>
+
+
+<p>
+
+<strong>CPF do responsável:</strong>
+
+${escapeHTML(aluno.cpfResponsavel)}
+
+</p>
+
+
+<p>
+
+<strong>Telefone:</strong>
+
+${escapeHTML(aluno.telefone)}
+
+</p>
+
+
+<p>
+
+<strong>Data da saída:</strong>
+
+${escapeHTML(dadosTermo.data)}
+
+</p>
+
+
+<p>
+
+<strong>Horário:</strong>
+
+${escapeHTML(dadosTermo.hora)}
+
+</p>
+
+</div>
+
+
+<div class="box">
+
+<h3>
+Motivo / Doença relatada
+</h3>
+
+<p>
+
+${escapeHTML(dadosTermo.motivo)}
+
+</p>
+
+</div>
+
+
+<div class="box">
+
+<h3>
+Informações de saúde cadastradas
+</h3>
+
+<p>
+
+<strong>
+Doenças / condições:
+</strong>
+
+${escapeHTML(
+    aluno.doencas ||
+    "Nenhuma informada"
+)}
+
+</p>
+
+
+<p>
+
+<strong>
+Necessidades específicas:
+</strong>
+
+${escapeHTML(
+    aluno.incapacidades ||
+    "Nenhuma informada"
+)}
+
+</p>
+
+</div>
+
+
+<div class="declaracao">
+
+<p>
+
+Declaro, para os devidos fins, que o aluno identificado neste documento está sendo retirado das dependências da escola pelo responsável informado acima, conforme o motivo registrado neste termo.
+
+</p>
+
+</div>
+
+
+<div class="assinatura">
+
+<div class="linha">
+</div>
+
+<p>
+Assinatura do responsável
+</p>
+
+<p>
+
+<strong>
+${escapeHTML(aluno.responsavel)}
+</strong>
+
+</p>
+
+</div>
+
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+    window.focus();
+
+    setTimeout(function(){
+
+        window.print();
+
+    },500);
+
+};
+
+window.onafterprint = function(){
+
+    setTimeout(function(){
+
+        window.close();
+
+    },500);
+
+};
+
+<\/script>
+
+</body>
+
+</html>
+
+    `);
+
+
+    janela.document.close();
+
+}
+
+
+/* =====================================================
+   PROTEGER TEXTO DO TERMO
+===================================================== */
+
+function escapeHTML(text){
+
+    return String(text ?? "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* =====================================================
+   CONFIRMAR SAÍDA
+===================================================== */
+
+function confirmarSaida(){
+
+    if(!dadosTermo){
+
+        alert(
+            "⚠️ Gere o termo antes de confirmar a saída."
+        );
+
+        return;
+
+    }
+
+
+    const aluno =
+    alunos.find(
+        a =>
+        String(a.id)
+        ===
+        String(dadosTermo.aluno.id)
+    );
+
+
+    if(!aluno){
+
+        alert(
+            "⚠️ Aluno não encontrado no cadastro."
+        );
+
+        return;
+
+    }
+
+
+    /*
+       NÃO EXISTE LIMITE DE SAÍDAS.
+       Apenas soma +1.
+    */
+
+    aluno.saidas =
+    Number(aluno.saidas || 0)
+    +
+    1;
+
+
+    /*
+       Cada saída recebe
+       seu próprio registro.
+    */
+
+    historico.push({
+
+        id:
+        String(Date.now())
+        +
+        "-"
+        +
+        Math.random()
+        .toString(36)
+        .substring(2,10),
+
+        aluno:
+        aluno.nome,
+
+        cpfAluno:
+        aluno.cpfAluno,
+
+        matricula:
+        aluno.matricula,
+
+        turma:
+        aluno.turma,
+
+        responsavel:
+        aluno.responsavel,
+
+        cpfResponsavel:
+        aluno.cpfResponsavel,
+
+        data:
+        dadosTermo.data,
+
+        hora:
+        dadosTermo.hora,
+
+        motivo:
+        dadosTermo.motivo,
+
+        doencas:
+        aluno.doencas
+        ||
+        "Nenhuma informada",
+
+        status:
+        "Liberado"
+
+    });
+
+
+    salvarBanco();
+
+
+    alert(
+
+        "✅ SAÍDA CONFIRMADA!\n\n"
+
+        +
+
+        "Aluno: "
+        +
+        aluno.nome
+
+        +
+
+        "\nMotivo: "
+        +
+        dadosTermo.motivo
+
+        +
+
+        "\nHorário: "
+        +
+        dadosTermo.hora
+
+        +
+
+        "\n\nTotal de saídas: "
+        +
+        aluno.saidas
+
+    );
+
+
+    /*
+       Limpa o termo,
+       mas mantém o aluno selecionado.
+    */
+
+    document
+    .getElementById("motivoSaida")
+    .value =
+    "";
+
+
+    document
+    .getElementById("termoSaida")
+    .style.display =
+    "none";
+
+
+    dadosTermo =
+    null;
+
+
+    alunoSelecionado =
+    aluno;
+
+
+    atualizarDashboard();
+
+    atualizarHistorico();
+
+    atualizarListaAlunos();
+
+    atualizarSelect();
+
+
+    document
+    .getElementById("alunoSaida")
+    .value =
+    String(aluno.id);
+
+
+    verificarAluno();
+
+}
+
+
+/* =====================================================
+   NOVO TERMO
+===================================================== */
+
+function novoTermo(){
+
+    if(!alunoSelecionado){
+
+        alert(
+            "Selecione um aluno primeiro."
+        );
+
+        return;
+
+    }
+
+
+    document
+    .getElementById("motivoSaida")
+    .value =
+    "";
+
+
+    document
+    .getElementById("termoSaida")
+    .style.display =
+    "none";
+
+
+    dadosTermo =
+    null;
+
+
+    document
+    .getElementById("motivoSaida")
+    .focus();
+
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+function atualizarDashboard(){
+
+    document
+    .getElementById("totalAlunos")
+    .textContent =
+    alunos.length;
+
+
+    document
+    .getElementById("totalSaidas")
+    .textContent =
+    historico.length;
+
+}
+
+
+/* =====================================================
+   HISTÓRICO
+===================================================== */
+
+function atualizarHistorico(){
+
+    pesquisarHistorico();
+
+}
+
+
+/* =====================================================
+   PESQUISAR HISTÓRICO
+   POR NOME OU DATA
+===================================================== */
+
+function pesquisarHistorico(){
+
+    const campo =
+    document
+    .getElementById("pesquisaHistorico");
+
+
+    const tabela =
+    document
+    .getElementById("tabelaHistorico");
+
+
+    const resultado =
+    document
+    .getElementById("resultadoHistorico");
+
+
+    if(!campo || !tabela || !resultado){
+
+        return;
+
+    }
+
+
+    const pesquisa =
+    campo.value
+    .toLowerCase()
+    .trim();
+
+
+    tabela.innerHTML =
+    "";
+
+
+    if(historico.length === 0){
+
+        tabela.innerHTML =
+
+        `
+        <tr>
+
+            <td colspan="6">
+
+                📋 Nenhuma saída registrada.
+
+            </td>
+
+        </tr>
+        `;
+
+
+        resultado.textContent =
+        "Nenhuma saída registrada.";
+
+        return;
+
+    }
+
+
+    const encontrados =
+    historico.filter(
+        item => {
+
+            return (
+
+                String(item.aluno)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(item.data)
+                .toLowerCase()
+                .includes(pesquisa)
+
+            );
+
+        }
+    );
+
+
+    if(pesquisa === ""){
+
+        resultado.textContent =
+        historico.length
+        +
+        " registro(s) de saída.";
+
+    }
+
+    else{
+
+        resultado.textContent =
+        encontrados.length
+        +
+        " registro(s) encontrado(s).";
+
+    }
+
+
+    if(encontrados.length === 0){
+
+        tabela.innerHTML =
+
+        `
+        <tr>
+
+            <td colspan="6">
+
+                🔎 Nenhum registro encontrado.
+
+            </td>
+
+        </tr>
+        `;
+
+        return;
+
+    }
+
+
+    /*
+       Mais recente primeiro.
+    */
+
+    [...encontrados]
+    .reverse()
+    .forEach(
+        item => {
+
+            tabela.innerHTML +=
+
+            `
+            <tr>
+
+                <td>
+
+                    <strong>
+                        ${escapeHTML(item.aluno)}
+                    </strong>
+
+                    <br>
+
+                    CPF:
+                    ${escapeHTML(item.cpfAluno)}
+
+                    <br>
+
+                    Matrícula:
+                    ${escapeHTML(item.matricula)}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHTML(item.responsavel)}
+
+                    <br>
+
+                    CPF:
+                    ${escapeHTML(item.cpfResponsavel)}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHTML(item.data)}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHTML(item.hora)}
+
+                </td>
+
+
+                <td>
+
+                    ${escapeHTML(item.motivo)}
+
+                </td>
+
+
+                <td>
+
+                    <span
+                    class="status liberado">
+
+                        ${escapeHTML(item.status)}
+
+                    </span>
+
+                </td>
+
+            </tr>
+            `;
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   LISTA DE ALUNOS
+===================================================== */
+
+function atualizarListaAlunos(){
+
+    pesquisarListaAlunos();
+
+}
+
+
+/* =====================================================
+   PESQUISAR ALUNOS
+===================================================== */
+
+function pesquisarListaAlunos(){
+
+    const campo =
+    document
+    .getElementById("pesquisaListaAlunos");
+
+
+    const lista =
+    document
+    .getElementById("listaAlunos");
+
+
+    const resultado =
+    document
+    .getElementById("resultadoListaAlunos");
+
+
+    if(!campo || !lista || !resultado){
+
+        return;
+
+    }
+
+
+    const pesquisa =
+    campo.value
+    .toLowerCase()
+    .trim();
+
+
+    lista.innerHTML =
+    "";
+
+
+    if(alunos.length === 0){
+
+        resultado.textContent =
+        "Nenhum aluno cadastrado.";
+
+
+        lista.innerHTML =
+
+        `
+        <div class="aluno">
+
+            <h3>
+                👥 Nenhum aluno cadastrado
+            </h3>
+
+            <p>
+                Cadastre um aluno para que ele apareça aqui.
+            </p>
+
+        </div>
+        `;
+
+        return;
+
+    }
+
+
+    const encontrados =
+    alunos.filter(
+        aluno => {
+
+            return (
+
+                String(aluno.nome)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.cpfAluno)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.matricula)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.turma)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.responsavel)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.cpfResponsavel)
+                .toLowerCase()
+                .includes(pesquisa)
+
+                ||
+
+                String(aluno.telefone)
+                .toLowerCase()
+                .includes(pesquisa)
+
+            );
+
+        }
+    );
+
+
+    if(pesquisa === ""){
+
+        resultado.textContent =
+        alunos.length
+        +
+        " aluno(s) cadastrado(s).";
+
+    }
+
+    else{
+
+        resultado.textContent =
+        encontrados.length
+        +
+        " aluno(s) encontrado(s).";
+
+    }
+
+
+    if(encontrados.length === 0){
+
+        lista.innerHTML =
+
+        `
+        <div class="aluno">
+
+            <h3>
+                🔎 Nenhum aluno encontrado
+            </h3>
+
+            <p>
+                Não foi encontrado nenhum cadastro com essa informação.
+            </p>
+
+        </div>
+        `;
+
+        return;
+
+    }
+
+
+    encontrados.forEach(
+        aluno => {
+
+            lista.innerHTML +=
+
+            `
+            <div class="aluno">
+
+                <h3>
+                    ${escapeHTML(aluno.nome)}
+                </h3>
+
+
+                <p>
+
+                    <strong>
+                        CPF do aluno:
+                    </strong>
+
+                    ${escapeHTML(aluno.cpfAluno)}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Matrícula:
+                    </strong>
+
+                    ${escapeHTML(aluno.matricula)}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Turma:
+                    </strong>
+
+                    ${escapeHTML(aluno.turma)}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Data de nascimento:
+                    </strong>
+
+                    ${
+                        aluno.nascimento
+                        ?
+                        new Date(
+                            aluno.nascimento
+                            +
+                            "T00:00:00"
+                        )
+                        .toLocaleDateString(
+                            "pt-BR"
+                        )
+                        :
+                        "Não informado"
+                    }
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Responsável:
+                    </strong>
+
+                    ${escapeHTML(aluno.responsavel)}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        CPF do responsável:
+                    </strong>
+
+                    ${escapeHTML(aluno.cpfResponsavel)}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Telefone:
+                    </strong>
+
+                    ${escapeHTML(aluno.telefone)}
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Doenças / condições:
+                    </strong>
+
+                    ${
+                        escapeHTML(
+                            aluno.doencas
+                            ||
+                            "Nenhuma informada"
+                        )
+                    }
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Necessidades específicas:
+                    </strong>
+
+                    ${
+                        escapeHTML(
+                            aluno.incapacidades
+                            ||
+                            "Nenhuma informada"
+                        )
+                    }
+
+                </p>
+
+
+                <p>
+
+                    <strong>
+                        Total de saídas:
+                    </strong>
+
+                    <span
+                    class="contador-saidas">
+
+                        ${
+                            Number(
+                                aluno.saidas || 0
+                            )
+                        }
+
+                    </span>
+
+                </p>
+
+
+                <br>
+
+
+                <button
+                    class="btn btn-danger"
+                    type="button"
+                    onclick="excluirAlunoPorId('${encodeURIComponent(String(aluno.id))}')">
+
+                    🗑️ Excluir aluno
+
+                </button>
+
+
+            </div>
+            `;
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   EXCLUIR ALUNO
+   CORRIGIDO
+===================================================== */
+
+function excluirAlunoPorId(idCodificado){
+
+    let id;
+
+    try{
+
+        id =
+        decodeURIComponent(idCodificado);
+
+    }
+
+    catch(error){
+
+        id =
+        idCodificado;
+
+    }
+
+
+    excluirAluno(id);
+
+}
+
+
+function excluirAluno(id){
+
+    /*
+       Procura o aluno pelo ID.
+       String() evita problemas
+       com IDs antigos/números.
+    */
+
+    const indice =
+    alunos.findIndex(
+        aluno =>
+        String(aluno.id)
+        ===
+        String(id)
+    );
+
+
+    if(indice === -1){
+
+        alert(
+            "⚠️ Não foi possível encontrar o cadastro do aluno."
+        );
+
+        /*
+           Atualiza a lista mesmo se
+           o ID antigo estiver inválido.
+        */
+
+        atualizarListaAlunos();
+
+        return;
+
+    }
+
+
+    const aluno =
+    alunos[indice];
+
+
+    const confirmar =
+    confirm(
+
+        "⚠️ CONFIRMAR EXCLUSÃO\n\n"
+
+        +
+
+        "Aluno: "
+        +
+        aluno.nome
+
+        +
+
+        "\nMatrícula: "
+        +
+        aluno.matricula
+
+        +
+
+        "\nTurma: "
+        +
+        aluno.turma
+
+        +
+
+        "\n\n"
+
+        +
+
+        "Deseja realmente excluir este cadastro?"
+
+    );
+
+
+    if(!confirmar){
+
+        return;
+
+    }
+
+
+    /*
+       Remove definitivamente
+       o aluno da lista.
+    */
+
+    alunos.splice(
+        indice,
+        1
+    );
+
+
+    /*
+       Se o aluno excluído estava selecionado,
+       limpa a tela de saída.
+    */
+
+    if(
+
+        alunoSelecionado
+
+        &&
+
+        String(alunoSelecionado.id)
+        ===
+        String(id)
+
+    ){
+
+        alunoSelecionado =
+        null;
+
+        dadosTermo =
+        null;
+
+
+        const info =
+        document.getElementById(
+            "informacoesAluno"
+        );
+
+        if(info){
+
+            info.innerHTML = "";
+
+        }
+
+
+        const area =
+        document.getElementById(
+            "areaDoenca"
+        );
+
+        if(area){
+
+            area.style.display =
+            "none";
+
+        }
+
+
+        const termo =
+        document.getElementById(
+            "termoSaida"
+        );
+
+        if(termo){
+
+            termo.style.display =
+            "none";
+
+        }
+
+
+        const notificacao =
+        document.getElementById(
+            "notificacao"
+        );
+
+        if(notificacao){
+
+            notificacao.style.display =
+            "none";
+
+        }
+
+
+        const select =
+        document.getElementById(
+            "alunoSaida"
+        );
+
+        if(select){
+
+            select.value =
+            "";
+
+        }
+
+    }
+
+
+    /*
+       Salva imediatamente.
+    */
+
+    salvarBanco();
+
+
+    /*
+       Atualiza todas as telas.
+    */
+
+    atualizarDashboard();
+
+    atualizarSelect();
+
+    atualizarHistorico();
+
+    atualizarListaAlunos();
+
+
+    alert(
+
+        "✅ Cadastro excluído com sucesso!\n\n"
+
+        +
+
+        "Aluno: "
+        +
+        aluno.nome
+
+    );
+
+}
+
+
+/* =====================================================
+   INICIAR SISTEMA
+===================================================== */
+
+atualizarDashboard();
+
+atualizarSelect();
+
+atualizarHistorico();
+
+atualizarListaAlunos();
+
+</script>
+
+</body>
+
+</html>

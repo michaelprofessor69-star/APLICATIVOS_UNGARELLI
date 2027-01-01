@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memória e Armazenamento</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef3f8;
+color:#333;
+}
+
+header{
+background:#1565c0;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+nav{
+background:#0d47a1;
+padding:12px;
+text-align:center;
+position:sticky;
+top:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:15px;
+font-weight:bold;
+}
+
+section{
+padding:40px;
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+img{
+width:250px;
+border-radius:10px;
+margin:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table,th,td{
+border:1px solid #999;
+}
+
+th{
+background:#1565c0;
+color:white;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+}
+
+select,button{
+padding:10px;
+margin-top:10px;
+}
+
+footer{
+background:#1565c0;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>Memória e Armazenamento</h1>
+<p>Conheça os principais tipos de memória e armazenamento de computadores.</p>
+</header>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#memoria">Memória</a>
+<a href="#armazenamento">Armazenamento</a>
+<a href="#comparar">Comparação</a>
+</nav>
+
+<section id="inicio">
+
+<div class="card">
+<h2>O que é Memória?</h2>
+
+<p>
+A memória é responsável por guardar informações para que o computador consiga executar tarefas.
+Algumas memórias armazenam dados temporariamente, enquanto outras guardam informações permanentemente.
+</p>
+
+<img src="/home/oem/Desktop/imagem2">
+
+</div>
+
+</section>
+
+<section id="memoria">
+
+<div class="card">
+
+<h2>Tipos de Memória</h2>
+
+<h3>Memória RAM</h3>
+
+<p>
+Armazena temporariamente os programas em execução. Quanto mais RAM, maior a capacidade de realizar várias tarefas ao mesmo tempo.
+</p>
+
+<h3>Memória Cache</h3>
+
+<p>
+    A memória cache é um componente de armazenamento temporário ultrarrápido
+</p>
+
+<h3>Memória VRAM</h3>
+
+<p>
+É a memória da placa de vídeo, responsável por armazenar texturas, imagens e gráficos dos jogos e programas gráficos.
+</p>
+
+<img src="/home/oem/Desktop/memoria 2">
+
+<table>
+
+<tr>
+<th>Tipo</th>
+<th>Função</th>
+<th>Velocidade</th>
+</tr>
+
+<tr>
+<td>RAM</td>
+<td>Executar programas</td>
+<td>Alta</td>
+</tr>
+
+<tr>
+<td>Cache</td>
+<td>Ajudar o processador</td>
+<td>Muito Alta</td>
+</tr>
+
+<tr>
+<td>VRAM</td>
+<td>Processar gráficos</td>
+<td>Muito Alta</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<section id="armazenamento">
+
+<div class="card">
+
+<h2>Tipos de Armazenamento</h2>
+
+<h3>HDD</h3>
+
+<p>Utiliza discos magnéticos. Possui grande capacidade e menor custo.</p>
+
+<h3>SSD</h3>
+
+<p>Utiliza memória flash. É muito mais rápido que um HDD.</p>
+
+<h3>Armazenamento Externo</h3>
+
+<p>HDs externos, SSDs externos e pen drives usados para transportar arquivos.</p>
+
+<h3>Armazenamento em Nuvem</h3>
+
+<p>Permite guardar arquivos na internet utilizando serviços online.</p>
+
+<img src="/home/oem/Desktop/armazenamento 2">
+
+<table>
+
+<tr>
+<th>Tipo</th>
+<th>Velocidade</th>
+<th>Capacidade</th>
+</tr>
+
+<tr>
+<td>HDD</td>
+<td>Média</td>
+<td>Alta</td>
+</tr>
+
+<tr>
+<td>SSD</td>
+<td>Muito Alta</td>
+<td>Alta</td>
+</tr>
+
+<tr>
+<td>Nuvem</td>
+<td>Depende da Internet</td>
+<td>Variável</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<section id="comparar">
+
+<div class="card">
+
+<h2>Ferramenta de Comparação</h2>
+
+<select id="tipo">
+
+<option>RAM</option>
+<option>Cache</option>
+<option>VRAM</option>
+<option>HDD</option>
+<option>SSD</option>
+
+</select>
+
+<button onclick="comparar()">Mostrar</button>
+
+<p id="resultado"></p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>Site educativo sobre Memória e Armazenamento.</p>
+
+</footer>
+
+<script>
+
+function comparar(){
+
+let tipo=document.getElementById("tipo").value;
+let texto="";
+
+switch(tipo){
+
+case "RAM":
+texto="RAM: A Memória RAM (Random Access Memory) é o componente de hardware responsável por armazenar temporariamente os dados que o processador do seu computador, notebook ou celular precisa acessar de forma imediata. Diferente do HD ou SSD, ela é uma memória volátil, o que significa que todos os dados nela salvos são apagados quando o aparelho é desligado..";
+break;
+
+case "Cache":
+texto="Cache:A memória cache é uma memória ultra-rápida que armazena os dados mais utilizados pelo processador. Ela serve como um intermediário entre o processador e a memória RAM principal, reduzindo o tempo de espera e acelerando o funcionamento de computadores e celulares..";
+break;
+
+case "VRAM":
+texto="VRAM: Memória VRAM (Video Random Access Memory) é um tipo de memória RAM dedicada exclusivamente para a placa de vídeo (GPU). Ela armazena temporariamente os dados visuais que o seu monitor precisa exibir a cada segundo, como texturas de jogos, modelos 3D, efeitos de iluminação e resoluções de tela.";
+break;
+
+case "HDD":
+texto="HDD: HDD (Hard Disk Drive) é o dispositivo de armazenamento mecânico tradicional usado para guardar dados permanentemente, como sistema operacional, fotos e programas. Embora muito espaçosos e econômicos, eles são mais lentos e frágeis que os SSDs por utilizarem discos giratórios e cabeças móveis de leitura..";
+break;
+
+case "SSD":
+texto="SSD: A memória SSD (Solid State Drive) é o componente de armazenamento mais rápido e eficiente para computadores, notebooks e consoles, substituindo os antigos discos rígidos (HDs) tradicionais. Por não possuir partes móveis, o SSD é mais silencioso, consome menos energia e oferece velocidades de leitura e gravação drasticamente superiores, reduzindo o tempo de inicialização do sistema e o carregamento de programas e jogos de minutos para poucos segundos.";
+break;
+
+}
+
+document.getElementById("resultado").innerHTML=texto;
+
+}
+
+</script>
+
+</body>
+</html>
