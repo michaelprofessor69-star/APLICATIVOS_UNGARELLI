@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Avaliação dos Professores</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body{
+    background:#eef3f8;
+    color:#172033;
+}
+
+header{
+    background:linear-gradient(135deg,#071a36,#1261c9);
+    color:white;
+    padding:35px 20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+header p{
+    font-size:16px;
+    opacity:.9;
+}
+
+.container{
+    width:94%;
+    max-width:1100px;
+    margin:30px auto;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:28px;
+    margin-bottom:22px;
+    box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+
+.card h2{
+    color:#1261c9;
+    margin-bottom:22px;
+}
+
+label{
+    display:block;
+    font-weight:600;
+    margin-top:15px;
+    margin-bottom:8px;
+}
+
+select,
+input[type="text"],
+input[type="password"],
+textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+    outline:none;
+    font-size:15px;
+}
+
+select:focus,
+input:focus,
+textarea:focus{
+    border-color:#1261c9;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.pergunta{
+    border-bottom:1px solid #e2e8f0;
+    padding-bottom:25px;
+    margin-bottom:25px;
+}
+
+.pergunta h3{
+    font-size:17px;
+    margin-bottom:12px;
+}
+
+.opcao{
+    background:#f5f8fc;
+    padding:12px;
+    border-radius:9px;
+    margin:7px 0;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.opcao:hover{
+    background:#e5efff;
+}
+
+.opcao input{
+    margin-right:8px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#1261c9;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#084a9d;
+    transform:translateY(-1px);
+}
+
+.btn-gestor{
+    background:#101827;
+}
+
+.btn-gestor:hover{
+    background:#050a12;
+}
+
+.btn-voltar{
+    background:#64748b;
+}
+
+.btn-excluir{
+    background:#dc2626;
+    padding:8px 12px;
+    width:auto;
+    margin:0;
+}
+
+.btn-excluir:hover{
+    background:#b91c1c;
+}
+
+.sucesso{
+    display:none;
+    background:#dcfce7;
+    color:#166534;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.erro{
+    background:#fee2e2;
+    color:#991b1b;
+    padding:12px;
+    border-radius:9px;
+    margin-bottom:15px;
+    text-align:center;
+}
+
+.oculto{
+    display:none;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.stat{
+    background:#f8fafc;
+    padding:20px;
+    border-radius:13px;
+    border-left:5px solid #1261c9;
+}
+
+.stat h3{
+    font-size:15px;
+    color:#64748b;
+}
+
+.stat strong{
+    display:block;
+    font-size:32px;
+    color:#1261c9;
+    margin-top:8px;
+}
+
+/* RESUMO PROFESSOR */
+
+.resumo-professor{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-left:6px solid #1261c9;
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:20px;
+}
+
+.resumo-professor h3{
+    color:#1261c9;
+    margin-bottom:15px;
+    font-size:21px;
+}
+
+.resumo-info{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(160px,1fr));
+
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.resumo-box{
+    background:white;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #e2e8f0;
+}
+
+.resumo-box span{
+    display:block;
+    color:#64748b;
+    font-size:13px;
+}
+
+.resumo-box strong{
+    display:block;
+    color:#1261c9;
+    font-size:22px;
+    margin-top:5px;
+}
+
+.resumo-secao{
+    margin-top:15px;
+    padding:15px;
+    background:white;
+    border-radius:10px;
+}
+
+.resumo-secao h4{
+    margin-bottom:8px;
+}
+
+.positivo{
+    color:#15803d;
+}
+
+.melhorar{
+    color:#c2410c;
+}
+
+.lista-comentarios{
+    margin-top:10px;
+}
+
+.comentario-item{
+    padding:10px;
+    margin:7px 0;
+    background:#f1f5f9;
+    border-radius:8px;
+    font-size:14px;
+}
+
+/* TABELA */
+
+.tabela{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:850px;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    padding:13px;
+    border-bottom:1px solid #e2e8f0;
+    text-align:left;
+}
+
+th{
+    background:#1261c9;
+    color:white;
+}
+
+tr:hover td{
+    background:#f8fafc;
+}
+
+.nota{
+    color:#1261c9;
+    font-weight:bold;
+}
+
+.comentario{
+    max-width:260px;
+}
+
+footer{
+    text-align:center;
+    color:#64748b;
+    padding:25px;
+}
+
+@media(max-width:600px){
+
+    header h1{
+        font-size:25px;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>📚 Avaliação dos Professores</h1>
+
+<p>
+Sua opinião ajuda a melhorar a qualidade do ensino.
+</p>
+
+</header>
+
+
+<div class="container">
+
+
+<!-- =========================
+     TELA DO ALUNO
+========================= -->
+
+<section id="telaAluno">
+
+<div class="card">
+
+<h2>👨‍🏫 Identificação</h2>
+
+<label for="professor">
+Professor
+</label>
+
+<select id="professor">
+
+<option value="">
+Selecione o professor
+</option>
+
+<option>
+Professor de Matemática
+</option>
+
+<option>
+Professor de Português
+</option>
+
+<option>
+Professor de História
+</option>
+
+<option>
+Professor de Geografia
+</option>
+
+<option>
+Professor de Biologia
+</option>
+
+<option>
+Professor de Informática
+</option>
+
+<option>
+Professor de Física
+</option>
+
+<option>
+Professor de Química
+</option>
+
+</select>
+
+
+<label for="turma">
+Turma
+</label>
+
+<input
+type="text"
+id="turma"
+placeholder="Ex.: 2º Ano A"
+>
+
+</div>
+
+
+<!-- =========================
+     PERGUNTAS
+========================= -->
+
+<div class="card">
+
+<h2>📝 Avaliação</h2>
+
+
+<div class="pergunta">
+
+<h3>
+1. O professor explica o conteúdo de forma clara?
+</h3>
+
+<label class="opcao">
+<input type="radio" name="p1" value="5">
+5 - Excelente
+</label>
+
+<label class="opcao">
+<input type="radio" name="p1" value="4">
+4 - Bom
+</label>
+
+<label class="opcao">
+<input type="radio" name="p1" value="3">
+3 - Regular
+</label>
+
+<label class="opcao">
+<input type="radio" name="p1" value="2">
+2 - Ruim
+</label>
+
+<label class="opcao">
+<input type="radio" name="p1" value="1">
+1 - Muito ruim
+</label>
+
+</div>
+
+
+<div class="pergunta">
+
+<h3>
+2. O professor demonstra domínio do conteúdo?
+</h3>
+
+<label class="opcao">
+<input type="radio" name="p2" value="5">
+5 - Excelente
+</label>
+
+<label class="opcao">
+<input type="radio" name="p2" value="4">
+4 - Bom
+</label>
+
+<label class="opcao">
+<input type="radio" name="p2" value="3">
+3 - Regular
+</label>
+
+<label class="opcao">
+<input type="radio" name="p2" value="2">
+2 - Ruim
+</label>
+
+<label class="opcao">
+<input type="radio" name="p2" value="1">
+1 - Muito ruim
+</label>
+
+</div>
+
+
+<div class="pergunta">
+
+<h3>
+3. O professor trata os alunos com respeito?
+</h3>
+
+<label class="opcao">
+<input type="radio" name="p3" value="5">
+5 - Sempre
+</label>
+
+<label class="opcao">
+<input type="radio" name="p3" value="4">
+4 - Na maioria das vezes
+</label>
+
+<label class="opcao">
+<input type="radio" name="p3" value="3">
+3 - Às vezes
+</label>
+
+<label class="opcao">
+<input type="radio" name="p3" value="2">
+2 - Raramente
+</label>
+
+<label class="opcao">
+<input type="radio" name="p3" value="1">
+1 - Nunca
+</label>
+
+</div>
+
+
+<div class="pergunta">
+
+<h3>
+4. O professor utiliza atividades que ajudam no aprendizado?
+</h3>
+
+<label class="opcao">
+<input type="radio" name="p4" value="5">
+5 - Sempre
+</label>
+
+<label class="opcao">
+<input type="radio" name="p4" value="4">
+4 - Frequentemente
+</label>
+
+<label class="opcao">
+<input type="radio" name="p4" value="3">
+3 - Às vezes
+</label>
+
+<label class="opcao">
+<input type="radio" name="p4" value="2">
+2 - Raramente
+</label>
+
+<label class="opcao">
+<input type="radio" name="p4" value="1">
+1 - Nunca
+</label>
+
+</div>
+
+
+<div class="pergunta">
+
+<h3>
+5. Como você avalia o professor de forma geral?
+</h3>
+
+<label class="opcao">
+<input type="radio" name="p5" value="5">
+5 - Excelente
+</label>
+
+<label class="opcao">
+<input type="radio" name="p5" value="4">
+4 - Bom
+</label>
+
+<label class="opcao">
+<input type="radio" name="p5" value="3">
+3 - Regular
+</label>
+
+<label class="opcao">
+<input type="radio" name="p5" value="2">
+2 - Ruim
+</label>
+
+<label class="opcao">
+<input type="radio" name="p5" value="1">
+1 - Muito ruim
+</label>
+
+</div>
+
+
+<label for="comentario">
+💬 Comentários ou sugestões
+</label>
+
+<textarea
+id="comentario"
+placeholder="Digite sua opinião, sugestão ou comentário..."
+></textarea>
+
+
+<button onclick="enviarAvaliacao()">
+
+📤 Enviar Avaliação
+
+</button>
+
+
+<div id="sucesso" class="sucesso">
+
+✅ Avaliação enviada com sucesso!
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<button
+class="btn-gestor"
+onclick="abrirLogin()"
+>
+
+🔐 Acesso do Diretor
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<section id="telaLogin" class="oculto">
+
+<div class="card">
+
+<h2>🔐 Acesso do Diretor</h2>
+
+<div
+id="erroLogin"
+class="erro oculto"
+>
+
+Usuário ou senha incorretos.
+
+</div>
+
+
+<label>
+Usuário
+</label>
+
+<input
+type="text"
+id="usuario"
+placeholder="Digite o usuário"
+>
+
+
+<label>
+Senha
+</label>
+
+<input
+type="password"
+id="senha"
+placeholder="Digite a senha"
+>
+
+
+<button onclick="entrarGestor()">
+
+🔑 Entrar
+
+</button>
+
+
+<button
+class="btn-voltar"
+onclick="voltarAluno()"
+>
+
+↩️ Voltar
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PAINEL DO DIRETOR
+========================= -->
+
+<section id="telaGestor" class="oculto">
+
+
+<div class="card">
+
+<h2>📊 Painel do Diretor</h2>
+
+
+<div class="dashboard">
+
+
+<div class="stat">
+
+<h3>
+Total de avaliações
+</h3>
+
+<strong id="totalAvaliacoes">
+0
+</strong>
+
+</div>
+
+
+<div class="stat">
+
+<h3>
+Média geral
+</h3>
+
+<strong id="mediaGeral">
+0.0
+</strong>
+
+</div>
+
+
+<div class="stat">
+
+<h3>
+Professores avaliados
+</h3>
+
+<strong id="professoresAvaliados">
+0
+</strong>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     RESUMO INDIVIDUAL
+========================= -->
+
+<div class="card">
+
+<h2>
+👨‍🏫 Resumo Individual dos Professores
+</h2>
+
+<div id="resumosProfessores">
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     TODAS AS AVALIAÇÕES
+========================= -->
+
+<div class="card">
+
+<h2>
+📋 Avaliações Registradas
+</h2>
+
+<div class="tabela">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Professor</th>
+
+<th>Turma</th>
+
+<th>Média</th>
+
+<th>Comentário</th>
+
+<th>Data</th>
+
+<th>Ação</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabelaAvaliacoes">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<button
+class="btn-gestor"
+onclick="sairGestor()"
+>
+
+🚪 Sair do Painel
+
+</button>
+
+
+<button
+onclick="limparTodas()"
+style="background:#dc2626"
+>
+
+🗑️ Apagar Todas as Avaliações
+
+</button>
+
+
+</section>
+
+</div>
+
+
+<footer>
+
+Sistema de Avaliação dos Professores © 2026
+
+</footer>
+
+
+<script>
+
+/* =========================
+   LOGIN
+========================= */
+
+const USUARIO = "gestor";
+
+const SENHA = "123456";
+
+
+/* =========================
+   ENVIAR AVALIAÇÃO
+========================= */
+
+function enviarAvaliacao(){
+
+    const professor =
+        document.getElementById("professor").value;
+
+    const turma =
+        document.getElementById("turma").value.trim();
+
+    const comentario =
+        document.getElementById("comentario").value.trim();
+
+
+    if(!professor){
+
+        alert("Selecione um professor.");
+
+        return;
+
+    }
+
+
+    if(!turma){
+
+        alert("Digite a turma.");
+
+        return;
+
+    }
+
+
+    let notas = [];
+
+
+    for(let i = 1; i <= 5; i++){
+
+        const resposta =
+            document.querySelector(
+                `input[name="p${i}"]:checked`
+            );
+
+
+        if(!resposta){
+
+            alert(
+                "Responda todas as perguntas."
+            );
+
+            return;
+
+        }
+
+
+        notas.push(
+            Number(resposta.value)
+        );
+
+    }
+
+
+    const soma =
+        notas.reduce(
+            (total,nota) =>
+            total + nota,
+            0
+        );
+
+
+    const media =
+        (soma / 5).toFixed(1);
+
+
+    const novaAvaliacao = {
+
+        professor: professor,
+
+        turma: turma,
+
+        p1: notas[0],
+
+        p2: notas[1],
+
+        p3: notas[2],
+
+        p4: notas[3],
+
+        p5: notas[4],
+
+        media: media,
+
+        comentario:
+            comentario ||
+            "Sem comentário.",
+
+        data:
+            new Date().toLocaleString(
+                "pt-BR"
+            )
+
+    };
+
+
+    let avaliacoes =
+        JSON.parse(
+            localStorage.getItem(
+                "avaliacoesProfessores"
+            )
+        ) || [];
+
+
+    avaliacoes.push(
+        novaAvaliacao
+    );
+
+
+    localStorage.setItem(
+        "avaliacoesProfessores",
+        JSON.stringify(avaliacoes)
+    );
+
+
+    document.getElementById(
+        "sucesso"
+    ).style.display = "block";
+
+
+    limparFormulario();
+
+
+    setTimeout(() => {
+
+        document.getElementById(
+            "sucesso"
+        ).style.display = "none";
+
+    },3000);
+
+}
+
+
+/* =========================
+   LIMPAR FORMULÁRIO
+========================= */
+
+function limparFormulario(){
+
+    document.getElementById(
+        "professor"
+    ).value = "";
+
+
+    document.getElementById(
+        "turma"
+    ).value = "";
+
+
+    document.getElementById(
+        "comentario"
+    ).value = "";
+
+
+    document
+        .querySelectorAll(
+            'input[type="radio"]'
+        )
+        .forEach(radio => {
+
+            radio.checked = false;
+
+        });
+
+}
+
+
+/* =========================
+   ABRIR LOGIN
+========================= */
+
+function abrirLogin(){
+
+    document
+        .getElementById("telaAluno")
+        .classList
+        .add("oculto");
+
+
+    document
+        .getElementById("telaLogin")
+        .classList
+        .remove("oculto");
+
+}
+
+
+/* =========================
+   ENTRAR DIRETOR
+========================= */
+
+function entrarGestor(){
+
+    const usuario =
+        document.getElementById(
+            "usuario"
+        ).value;
+
+
+    const senha =
+        document.getElementById(
+            "senha"
+        ).value;
+
+
+    if(
+        usuario === USUARIO &&
+        senha === SENHA
+    ){
+
+        document
+            .getElementById("telaLogin")
+            .classList
+            .add("oculto");
+
+
+        document
+            .getElementById("telaGestor")
+            .classList
+            .remove("oculto");
+
+
+        carregarAvaliacoes();
+
+
+    }else{
+
+        document
+            .getElementById("erroLogin")
+            .classList
+            .remove("oculto");
+
+    }
+
+}
+
+
+/* =========================
+   CARREGAR AVALIAÇÕES
+========================= */
+
+function carregarAvaliacoes(){
+
+    const avaliacoes =
+        JSON.parse(
+            localStorage.getItem(
+                "avaliacoesProfessores"
+            )
+        ) || [];
+
+
+    const tabela =
+        document.getElementById(
+            "tabelaAvaliacoes"
+        );
+
+
+    const resumos =
+        document.getElementById(
+            "resumosProfessores"
+        );
+
+
+    tabela.innerHTML = "";
+
+    resumos.innerHTML = "";
+
+
+    let somaGeral = 0;
+
+    let professores = {};
+
+
+    /* =========================
+       ORGANIZAR DADOS
+    ========================= */
+
+    avaliacoes.forEach(avaliacao => {
+
+        somaGeral +=
+            Number(avaliacao.media);
+
+
+        if(
+            !professores[
+                avaliacao.professor
+            ]
+        ){
+
+            professores[
+                avaliacao.professor
+            ] = {
+
+                quantidade:0,
+
+                soma:0,
+
+                p1:[],
+
+                p2:[],
+
+                p3:[],
+
+                p4:[],
+
+                p5:[],
+
+                comentarios:[],
+
+                turmas:[]
+
+            };
+
+        }
+
+
+        const professor =
+            professores[
+                avaliacao.professor
+            ];
+
+
+        professor.quantidade++;
+
+
+        professor.soma +=
+            Number(avaliacao.media);
+
+
+        professor.p1.push(
+            Number(avaliacao.p1)
+        );
+
+
+        professor.p2.push(
+            Number(avaliacao.p2)
+        );
+
+
+        professor.p3.push(
+            Number(avaliacao.p3)
+        );
+
+
+        professor.p4.push(
+            Number(avaliacao.p4)
+        );
+
+
+        professor.p5.push(
+            Number(avaliacao.p5)
+        );
+
+
+        if(
+            avaliacao.comentario &&
+            avaliacao.comentario !==
+            "Sem comentário."
+        ){
+
+            professor.comentarios.push(
+                avaliacao.comentario
+            );
+
+        }
+
+
+        if(
+            !professor.turmas.includes(
+                avaliacao.turma
+            )
+        ){
+
+            professor.turmas.push(
+                avaliacao.turma
+            );
+
+        }
+
+    });
+
+
+    /* =========================
+       ESTATÍSTICAS GERAIS
+    ========================= */
+
+    const quantidadeProfessores =
+        Object.keys(
+            professores
+        ).length;
+
+
+    document.getElementById(
+        "totalAvaliacoes"
+    ).textContent =
+        avaliacoes.length;
+
+
+    document.getElementById(
+        "professoresAvaliados"
+    ).textContent =
+        quantidadeProfessores;
+
+
+    document.getElementById(
+        "mediaGeral"
+    ).textContent =
+
+        avaliacoes.length
+
+        ?
+
+        (
+            somaGeral /
+            avaliacoes.length
+        ).toFixed(1)
+
+        :
+
+        "0.0";
+
+
+    /* =========================
+       RESUMO DE CADA PROFESSOR
+    ========================= */
+
+    Object.keys(
+        professores
+    ).forEach(
+        nomeProfessor => {
+
+
+            const professor =
+                professores[
+                    nomeProfessor
+                ];
+
+
+            const media =
+                professor.soma /
+                professor.quantidade;
+
+
+            function mediaPergunta(lista){
+
+                if(!lista.length)
+                    return "0.0";
+
+                return (
+                    lista.reduce(
+                        (a,b) =>
+                        a + b,
+                        0
+                    ) /
+                    lista.length
+                ).toFixed(1);
+
+            }
+
+
+            let classificacao = "";
+
+            let classe = "";
+
+
+            if(media >= 4.5){
+
+                classificacao =
+                    "⭐ Excelente";
+
+                classe =
+                    "positivo";
+
+            }
+
+            else if(media >= 4){
+
+                classificacao =
+                    "🟢 Muito bom";
+
+                classe =
+                    "positivo";
+
+            }
+
+            else if(media >= 3){
+
+                classificacao =
+                    "🟡 Regular";
+
+            }
+
+            else if(media >= 2){
+
+                classificacao =
+                    "🟠 Precisa melhorar";
+
+                classe =
+                    "melhorar";
+
+            }
+
+            else{
+
+                classificacao =
+                    "🔴 Atenção necessária";
+
+                classe =
+                    "melhorar";
+
+            }
+
+
+            let comentariosHTML = "";
+
+
+            if(
+                professor.comentarios.length
+            ){
+
+                professor.comentarios.forEach(
+                    comentario => {
+
+                        comentariosHTML += `
+
+                        <div class="comentario-item">
+
+                        💬
+                        ${proteger(comentario)}
+
+                        </div>
+
+                        `;
+
+                    }
+                );
+
+            }
+
+            else{
+
+                comentariosHTML = `
+
+                <div class="comentario-item">
+
+                Nenhum comentário registrado.
+
+                </div>
+
+                `;
+
+            }
+
+
+            const resumo =
+                document.createElement(
+                    "div"
+                );
+
+
+            resumo.className =
+                "resumo-professor";
+
+
+            resumo.innerHTML = `
+
+            <h3>
+
+            👨‍🏫
+            ${proteger(nomeProfessor)}
+
+            </h3>
+
+
+            <div class="resumo-info">
+
+
+                <div class="resumo-box">
+
+                    <span>
+                    Avaliações
+                    </span>
+
+                    <strong>
+                    ${professor.quantidade}
+                    </strong>
+
+                </div>
+
+
+                <div class="resumo-box">
+
+                    <span>
+                    Média geral
+                    </span>
+
+                    <strong>
+                    ⭐ ${media.toFixed(1)}
+                    </strong>
+
+                </div>
+
+
+                <div class="resumo-box">
+
+                    <span>
+                    Turmas
+                    </span>
+
+                    <strong>
+                    ${professor.turmas.length}
+                    </strong>
+
+                </div>
+
+
+                <div class="resumo-box">
+
+                    <span>
+                    Comentários
+                    </span>
+
+                    <strong>
+                    ${professor.comentarios.length}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="resumo-secao">
+
+                <h4 class="${classe}">
+
+                    Resultado geral:
+                    ${classificacao}
+
+                </h4>
+
+
+                <p>
+
+                Este professor recebeu
+
+                <strong>
+                ${professor.quantidade}
+                </strong>
+
+                avaliação(ões), com média de
+
+                <strong>
+                ${media.toFixed(1)}
+                </strong>
+
+                pontos de 5.
+
+                </p>
+
+            </div>
+
+
+            <div class="resumo-secao">
+
+                <h4>
+                📊 Média por pergunta
+                </h4>
+
+
+                <p>
+                O professor explica o conteúdo de forma clara? :
+                <strong>
+                ${mediaPergunta(professor.p1)}/5
+                </strong>
+                </p>
+
+
+                <p>
+                 O professor demonstra domínio do conteúdo? :
+                <strong>
+                ${mediaPergunta(professor.p2)}/5
+                </strong>
+                </p>
+
+
+                <p>
+               O professor trata os alunos com respeito? :
+                <strong>
+                ${mediaPergunta(professor.p3)}/5
+                </strong>
+                </p>
+
+
+                <p>
+                 O professor utiliza atividades que ajudam no aprendizado? :
+                <strong>
+                ${mediaPergunta(professor.p4)}/5
+                </strong>
+                </p>
+
+
+                <p>
+                 Como você avalia o professor de forma geral? :
+                <strong>
+                ${mediaPergunta(professor.p5)}/5
+                </strong>
+                </p>
+
+            </div>
+
+
+            <div class="resumo-secao">
+
+                <h4>
+                💬 Comentários dos alunos
+                </h4>
+
+
+                <div class="lista-comentarios">
+
+                ${comentariosHTML}
+
+                </div>
+
+            </div>
+
+            `;
+
+
+            resumos.appendChild(
+                resumo
+            );
+
+        }
+    );
+
+
+    /* =========================
+       NENHUMA AVALIAÇÃO
+    ========================= */
+
+    if(
+        avaliacoes.length === 0
+    ){
+
+        tabela.innerHTML = `
+
+        <tr>
+
+        <td
+        colspan="6"
+        style="text-align:center"
+        >
+
+        Nenhuma avaliação registrada.
+
+        </td>
+
+        </tr>
+
+        `;
+
+
+        resumos.innerHTML = `
+
+        <p
+        style="text-align:center"
+        >
+
+        Nenhuma avaliação registrada ainda.
+
+        </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    /* =========================
+       TABELA
+    ========================= */
+
+    avaliacoes.forEach(
+        (avaliacao,index) => {
+
+
+            const linha =
+                document.createElement(
+                    "tr"
+                );
+
+
+            linha.innerHTML = `
+
+            <td>
+
+            ${proteger(
+                avaliacao.professor
+            )}
+
+            </td>
+
+
+            <td>
+
+            ${proteger(
+                avaliacao.turma
+            )}
+
+            </td>
+
+
+            <td class="nota">
+
+            ⭐
+            ${avaliacao.media}/5
+
+            </td>
+
+
+            <td class="comentario">
+
+            ${proteger(
+                avaliacao.comentario
+            )}
+
+            </td>
+
+
+            <td>
+
+            ${proteger(
+                avaliacao.data
+            )}
+
+            </td>
+
+
+            <td>
+
+            <button
+
+            class="btn-excluir"
+
+            onclick="
+            excluirAvaliacao(${index})
+            "
+
+            >
+
+            🗑️
+
+            </button>
+
+            </td>
+
+            `;
+
+
+            tabela.appendChild(
+                linha
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================
+   EXCLUIR UMA AVALIAÇÃO
+========================= */
+
+function excluirAvaliacao(index){
+
+    if(
+        !confirm(
+            "Deseja realmente excluir esta avaliação?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    let avaliacoes =
+        JSON.parse(
+            localStorage.getItem(
+                "avaliacoesProfessores"
+            )
+        ) || [];
+
+
+    avaliacoes.splice(
+        index,
+        1
+    );
+
+
+    localStorage.setItem(
+        "avaliacoesProfessores",
+        JSON.stringify(avaliacoes)
+    );
+
+
+    carregarAvaliacoes();
+
+}
+
+
+/* =========================
+   APAGAR TODAS
+========================= */
+
+function limparTodas(){
+
+    if(
+        !confirm(
+            "ATENÇÃO!\n\nDeseja apagar TODAS as avaliações?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    localStorage.removeItem(
+        "avaliacoesProfessores"
+    );
+
+
+    carregarAvaliacoes();
+
+}
+
+
+/* =========================
+   SAIR DO PAINEL
+========================= */
+
+function sairGestor(){
+
+    document
+        .getElementById("telaGestor")
+        .classList
+        .add("oculto");
+
+
+    document
+        .getElementById("telaAluno")
+        .classList
+        .remove("oculto");
+
+
+    document.getElementById(
+        "usuario"
+    ).value = "";
+
+
+    document.getElementById(
+        "senha"
+    ).value = "";
+
+}
+
+
+/* =========================
+   VOLTAR PARA ALUNO
+========================= */
+
+function voltarAluno(){
+
+    document
+        .getElementById("telaLogin")
+        .classList
+        .add("oculto");
+
+
+    document
+        .getElementById("telaAluno")
+        .classList
+        .remove("oculto");
+
+}
+
+
+/* =========================
+   PROTEGER TEXTO
+========================= */
+
+function proteger(texto){
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        texto;
+
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+
+</html>
